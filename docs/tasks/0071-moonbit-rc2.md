@@ -18,6 +18,12 @@ The GDB milestone and task 0067 are unchanged.
   With OpenSBI 1.6 and Debian's RISC-V Linux 6.12.117 image supplied locally,
   the firmware, S-mode handoff, single-hart and SMP smoke tests all ran.
   Those boot inputs are optional and are not bundled with the project.
+- The first hosted run with fresh sources detected a missing RV64GC row.
+  [riscv-tests #677](https://github.com/riscv-software-src/riscv-tests/pull/677)
+  added `fence` for both XLENs after the local fixture cache was built.
+  Both rows now run alongside `fence_i`. At upstream `61d7d486`, the
+  Tumbleweed GCC 16 build produced 152 binaries. All 146 gating rows passed,
+  including the 133 applicable RV64GC rows. Six remain survey-only.
 - The native driver reports two panic tests as unsupported. CI also runs
   `moon test riscv_bus_test.mbt --target wasm` to cover both out-of-bounds
   reads. All eight bus tests passed on Wasm.

@@ -3,6 +3,7 @@ rv32ui	addi	rv32i	gating
 rv32ui	add	rv32i	gating
 rv32ui	beq	rv32i	gating
 rv32ui	bltu	rv32i	gating
+rv32ui	fence	rv32i	gating
 rv32ui	fence_i	rv32i	gating
 rv32ui	lb	rv32i	gating
 rv32ui	lhu	rv32i	gating
@@ -51,6 +52,7 @@ rv64ui	bgeu	rv64i	gating
 rv64ui	blt	rv64i	gating
 rv64ui	bltu	rv64i	gating
 rv64ui	bne	rv64i	gating
+rv64ui	fence	rv64i	gating
 rv64ui	fence_i	rv64i	gating
 rv64ui	lb	rv64i	gating
 rv64ui	lbu	rv64i	gating
