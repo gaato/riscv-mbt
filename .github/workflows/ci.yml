@@ -52,5 +52,8 @@ jobs:
       - name: Verify project
         run: |
           moon version
-          moon check
+          moon check --deny-warn
+          moon check --deny-warn --target wasm,wasm-gc cmd/browser
           moon test
+          # RC2's native driver skips panic tests. Exercise both bus bounds on Wasm.
+          moon test riscv_bus_test.mbt --target wasm

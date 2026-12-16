@@ -26,6 +26,9 @@
   `0.10.17+d971670cd` validated separately from the ongoing GDB work.
 - [Task 0070](tasks/0070-moonbit-0.10.20-core-async.md) — `done`: MoonBit
   `0.10.20+65efd5b93` and the move from `moonbitlang/async` to `moonbitlang/core/async`.
+- [Task 0071](tasks/0071-moonbit-rc2.md) — `done`. MoonBit
+  `1.0.0-rc2+ca74ebe6d`, explicit browser exports and a Wasm check for the
+  two bus bounds tests that the native driver skips.
 
 - MoonBit is pinned in `moonbit-version` (installed locally through `moonup`); CI installs exactly that version.
 - `moon.mod` dependency versions move with the toolchain pin. The async runtime is `moonbitlang/core/async`, which ships with the toolchain (since 0.10.20); it is only used by the native host commands and tests, not by the emulator core or the reusable sub-packages. Each importing package lists it in `allow-experimental-packages`.

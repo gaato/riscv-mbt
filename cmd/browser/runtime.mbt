@@ -317,6 +317,7 @@ fn BrowserRuntime::translate_cache_misses(self : BrowserRuntime) -> UInt64 {
 }
 
 ///|
+#cfg(target="wasm-gc")
 fn BrowserRuntime::send_input(self : BrowserRuntime, text : String) -> Unit {
   if text != "" {
     self.runner.uart_push_input(text)
